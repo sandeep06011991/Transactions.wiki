@@ -26,3 +26,15 @@ For example
 A lock message after coordination is sent for execution.
 The callback which is the DistTransactor in this case, intercepts it 
 and processes the message. 
+
+### Protocol Tasks
+Protocol Tasks are used to perform 2PC in a non blocking way
+Protocol Tasks of Coordinator:
+0. On receiving a transaction, coordinator group transitions state to INIT
+with one server chosen as primary and all others as secondary.
+1. send Lock requests to all groups
+2. On receiving Lock OK , send Execute requests.
+3. On receiving Execute OK, the coordinator group transitions state to COMMIT.
+4. On group transition success, the coordinator proceeds to unlock.
+
+
