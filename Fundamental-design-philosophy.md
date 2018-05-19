@@ -1,1 +1,0 @@
-Elements of this design 
