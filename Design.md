@@ -1,3 +1,5 @@
+The AbstractReplicaCoordinator executes a request using the following method 
+after coordinating with the other replicas.
 ```
 public boolean execute(Request request, boolean noReplyToClient,
 			ExecutedCallback requestCallback) {
@@ -17,3 +19,10 @@ public boolean execute(Request request, boolean noReplyToClient,
 		return true;
 	}
 ```
+
+The transactions framework is implemented by the callback and its preExecuted methods shown above.
+
+For example 
+A lock message after coordination is sent for execution.
+The callback which is the DistTransactor in this case, intercepts it 
+and processes the message. 
